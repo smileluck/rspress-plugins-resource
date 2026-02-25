@@ -2,7 +2,7 @@
 
 [简体中文](./README.zh-CN.md)
 
-base on [rspress-plugin-align-image](https://github.com/rstackjs/rspress-plugins/tree/main/packages/rspress-plugin-align-image)
+base on [rspress-plugin-align-image](https://github.com/rstackjs/rspress-plugins/tree/main/packages/rspress-plugin-align-image) 
 
 Rspress plugin to handle resources in markdown, currently supporting image alignment.
 

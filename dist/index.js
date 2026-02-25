@@ -10,7 +10,7 @@ export default function resourcePlugin(options = {}) {
 }
 function rehypeAlignImage() {
     return (options) => {
-        const { containerClassNames = [], justify = 'center' } = options;
+        const { containerClassNames = [], justify = 'center', prefix = [], convertPrefix = "./", } = options;
         return (tree) => {
             unistVisit(tree, 'element', (node) => {
                 var _a, _b, _c;
@@ -31,7 +31,10 @@ function rehypeAlignImage() {
                 else if (node.tagName === 'img') {
                     (_b = node.properties) !== null && _b !== void 0 ? _b : (node.properties = {});
                     (_c = (_d = node.properties).src) !== null && _c !== void 0 ? _c : (_d.src = "");
-                    node.properties.src = "./" + node.properties.src;
+                    const srcParts = node.properties.src.toString().split("/");
+                    if (prefix.some((item) => srcParts.includes(item))) {
+                        node.properties.src = convertPrefix + node.properties.src;
+                    }
                 }
             });
         };

@@ -9,6 +9,8 @@ import type { RspressPlugin } from '@rspress/core';
 export interface RspressPluginAlignImageOptions {
   containerClassNames?: string[];
   justify?: 'center' | 'left' | 'right';
+  prefix?: string[];
+  convertPrefix?: string;
 }
 
 export default function resourcePlugin(
@@ -25,7 +27,7 @@ export default function resourcePlugin(
 
 function rehypeAlignImage(): RehypePluginFactory<RspressPluginAlignImageOptions> {
   return (options) => {
-    const { containerClassNames = [], justify = 'center' } = options;
+    const { containerClassNames = [], justify = 'center', prefix = [], convertPrefix = "./", } = options;
 
     return (tree: HASTRoot) => {
       unistVisit(tree, 'element', (node) => {
@@ -49,7 +51,10 @@ function rehypeAlignImage(): RehypePluginFactory<RspressPluginAlignImageOptions>
         ) {
           node.properties ??= {};
           node.properties.src ??= ""
-          node.properties.src = "./" + node.properties.src;
+          const srcParts = node.properties.src.toString().split("/");
+          if (prefix.some((item) => srcParts.includes(item))) {
+            node.properties.src = convertPrefix + node.properties.src;
+          }
         }
       });
     };
