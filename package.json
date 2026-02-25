@@ -1,0 +1,46 @@
+{
+  "name": "rspress-plugin-resource",
+  "version": "1.0.2",
+  "description": "Rspress plugin for resource",
+  "type": "module",
+  "keywords": [
+    "rspress",
+    "plugin",
+    "resource",
+    "image"
+  ],
+  "homepage": "https://github.com/smileluck/rspress-plugins-resource/blob/main#readme",
+  "bugs": {
+    "url": "https://github.com/smileluck/rspress-plugins-resource/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smileluck/rspress-plugins-resource.git"
+  },
+  "license": "MIT",
+  "author": "SmileLuck <12386904+smileluck@users.noreply.github.com> (https://github.com/smileluck)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --declarationMap false",
+    "dev": "tsc -w",
+    "docs:build": "rspress build",
+    "docs:dev": "rspress dev"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.5",
+    "typescript": "^5.4.4"
+  },
+  "peerDependencies": {
+    "@rspress/core": "^2.0.0-rc.4 || ^2.0.0"
+  },
+  "dependencies": {
+    "rspress-plugin-devkit": "^1.0.0"
+  }
+}
